@@ -1,0 +1,6 @@
+{
+  "descricao": "SVM com kernel RBF (SMO simplificado), C=1, gamma=1/30, max_passes=3, treino subamostrado do conjunto de treino; avaliação no mesmo teste de 1.409 clientes",
+  "n1000": {"n": 1000, "fit_s": 6.6, "acc": 0.7857, "prec": 0.6104, "rec": 0.5321, "f1": 0.5686, "auc": 0.8099},
+  "n2000": {"n": 2000, "fit_s": 35.6, "acc": 0.7977, "prec": 0.6529, "rec": 0.5080, "f1": 0.5714, "auc": 0.8033},
+  "n5634_completo": {"n": 5634, "fit_s": 444.1, "acc": 0.8013, "prec": 0.6643, "rec": 0.5080, "f1": 0.5758, "auc": 0.7997}
+}

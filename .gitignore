@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Dataset externo (baixado do Kaggle)
+WA_Fn-UseC_-Telco-Customer-Churn.csv
+
+# Figuras geradas localmente (remova se quiser versionar os PNGs)
+# *.png
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
