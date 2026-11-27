@@ -1,15 +1,21 @@
-"""Teste de sanidade dos algoritmos com dados sintéticos (sem depender do
-dataset real). Rode este script primeiro para confirmar que as três
-implementações treinam e classificam corretamente antes de usar o dataset
-Telco Customer Churn.
-"""
+"""Teste de sanidade dos algoritmos com dados sintéticos (sem depender do dataset real)."""
+
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 import numpy as np
 
-from preprocessing import train_test_split, StandardScaler
-from logistic_regression import LogisticRegressionScratch
-from decision_tree import DecisionTreeScratch
-from svm import LinearSVMScratch
-import metrics as m
+from ml_scratch import (
+    DecisionTreeScratch,
+    LinearSVMScratch,
+    LogisticRegressionScratch,
+    NeuralNetworkScratch,
+    StandardScaler,
+    train_test_split,
+)
+from ml_scratch import metrics as m
 
 
 def make_blobs(n_samples=600, centers=((-2, -2), (2, 2)), std=1.6, random_state=0):
@@ -39,6 +45,7 @@ def run_all(X, y, dataset_name):
         "Regressao Logistica": LogisticRegressionScratch(learning_rate=0.5, n_iter=1500),
         "Arvore de Decisao": DecisionTreeScratch(max_depth=5),
         "SVM Linear": LinearSVMScratch(learning_rate=0.01, lambda_param=0.01, n_iter=1500),
+        "Rede Neural (MLP)": NeuralNetworkScratch(n_hidden=8, learning_rate=0.2, n_iter=1500),
     }
 
     for name, model in models.items():
@@ -51,12 +58,10 @@ def run_all(X, y, dataset_name):
         f1 = m.f1_score(y_test, y_pred)
 
         print(f"{name:22s} | acc={acc:.3f}  precisao={prec:.3f}  recall={rec:.3f}  f1={f1:.3f}")
-
         assert acc > 0.7, f"{name} teve acuracia muito baixa ({acc:.3f}) -- ha algo quebrado."
 
 
 if __name__ == "__main__":
     X_lin, y_lin = make_blobs(random_state=0)
     run_all(X_lin, y_lin, "Blobs quase-linearmente separaveis")
-
     print("\nTodas as implementacoes passaram no teste de sanidade.")

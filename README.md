@@ -173,31 +173,39 @@ Testando o custo computacional do algoritmo SMO ($O(n^2)$) em subamostras do tre
 
 ```text
 telco-churn-from-scratch/
-├── 📄 README.md                      # Documentação principal do projeto
+├── 📄 README.md                          # Documentação principal do projeto
 ├── 📁 docs/
-│   └── 📄 EXPLICACAO_ALGORITMOS.md   # Guia visual e didático sem matemática pesada
-├── ⚙️ Módulos de ML (do zero)
-│   ├── logistic_regression.py        # Regressão Logística (Gradiente Descendente + L2)
-│   ├── decision_tree.py              # Árvore de Decisão CART (Impureza de Gini)
-│   ├── svm.py                        # LinearSVMScratch (Hinge Loss) e KernelSVMScratch (SMO)
-│   ├── neural_network.py             # Rede Neural MLP (ReLU + Sigmoide + Backprop)
-│   ├── balancing.py                  # Oversampling aleatório e SMOTE
-│   ├── preprocessing.py              # train_test_split estratificado e StandardScaler
-│   └── metrics.py                    # Acurácia, Precisão, Recall, F1, Matriz de Confusão, ROC/AUC
-├── 🧪 Scripts de Experimento
-│   ├── exemplo_sintetico.py          # Teste rápido em dados sintéticos (não precisa do CSV)
-│   ├── demo_churn.py                 # Pipeline completo no dataset Telco Churn
-│   ├── gerar_resultados_v3.py        # Comparativo dos 4 modelos + gráficos ROC/métricas
-│   ├── gerar_resultados_v2.py        # Importância de variáveis, viés-variância e L2
-│   ├── gerar_bias_variance_nn.py     # Viés-variância da Rede Neural
-│   ├── experimento_balanceamento.py  # Compara sem balanceamento vs. Oversampling vs. SMOTE
-│   ├── experimento_kernel_svm.py     # Benchmark da SVM com kernel RBF
-│   └── gerar_resultados.py           # Versão inicial (mantida por histórico)
-├── 📊 Resultados Salvos
-│   └── resultados*.json              # Métricas geradas pelos experimentos
-├── requirements.txt                  # Dependências (numpy, pandas, matplotlib)
-├── .gitignore                        # Arquivos ignorados pelo Git
-└── LICENSE                           # Licença MIT
+│   └── 📄 EXPLICACAO_ALGORITMOS.md       # Guia visual e didático sem matemática pesada
+├── 📁 src/ml_scratch/                    # Pacote com os algoritmos e utilitários do zero
+│   ├── __init__.py
+│   ├── logistic_regression.py            # Regressão Logística (Gradiente Descendente + L2)
+│   ├── decision_tree.py                  # Árvore de Decisão CART (Impureza de Gini)
+│   ├── svm.py                            # LinearSVMScratch (Hinge Loss) e KernelSVMScratch (SMO)
+│   ├── neural_network.py                 # Rede Neural MLP (ReLU + Sigmoide + Backprop)
+│   ├── balancing.py                      # Oversampling aleatório e SMOTE
+│   ├── preprocessing.py                  # train_test_split estratificado e StandardScaler
+│   ├── metrics.py                        # Acurácia, Precisão, Recall, F1, Matriz de Confusão, ROC/AUC
+│   └── data.py                           # Carga, limpeza e avaliação compartilhadas
+├── 📁 experiments/                       # Scripts de experimento e benchmarks
+│   ├── exemplo_sintetico.py              # Teste rápido em dados sintéticos (não precisa do CSV)
+│   ├── demo_churn.py                     # Pipeline completo no dataset Telco Churn
+│   ├── gerar_resultados_v3.py            # Comparativo dos 4 modelos + gráficos ROC/métricas
+│   ├── gerar_resultados_v2.py            # Importância de variáveis, viés-variância e L2
+│   ├── gerar_bias_variance_nn.py         # Viés-variância da Rede Neural
+│   ├── experimento_balanceamento.py      # Compara sem balanceamento vs. Oversampling vs. SMOTE
+│   ├── experimento_kernel_svm.py         # Benchmark da SVM com kernel RBF
+│   └── gerar_resultados.py               # Versão inicial (mantida por histórico)
+├── 📁 tests/                             # Suíte de testes automatizados (pytest)
+│   ├── test_models.py
+│   ├── test_preprocessing.py
+│   ├── test_balancing.py
+│   └── test_metrics.py
+├── 📁 results/                           # Métricas salvas pelos experimentos
+│   └── resultados*.json
+├── pyproject.toml                        # Configuração do pacote e do pytest
+├── requirements.txt                      # Dependências (numpy, pandas, matplotlib)
+├── .gitignore                            # Arquivos ignorados pelo Git
+└── LICENSE                               # Licença MIT
 ```
 
 ---
@@ -211,10 +219,11 @@ cd telco-churn-from-scratch
 pip install -r requirements.txt
 ```
 
-### 2. Rode o teste rápido (sem precisar baixar dados)
-Para validar que todos os algoritmos estão funcionando no seu ambiente:
+### 2. Rode os testes automatizados e o teste rápido
+Para validar todos os módulos e confirmar que os algoritmos estão funcionando:
 ```bash
-python exemplo_sintetico.py
+pytest
+python experiments/exemplo_sintetico.py
 ```
 
 ### 3. Baixe o dataset real e rode os experimentos
@@ -223,12 +232,12 @@ python exemplo_sintetico.py
 2. Coloque o CSV na pasta raiz do projeto.
 3. Execute os scripts na ordem sugerida:
 ```bash
-python demo_churn.py                 # Pipeline principal no console
-python gerar_resultados_v3.py        # Compara os 4 modelos e gera gráficos ROC/métricas
-python gerar_resultados_v2.py        # Análise de variáveis, árvore e regularização L2
-python gerar_bias_variance_nn.py     # Análise de tamanho da camada oculta da Rede Neural
-python experimento_balanceamento.py  # Testa Oversampling e SMOTE
-python experimento_kernel_svm.py 1000  # Testa SVM RBF em 1.000 clientes (use 99999 para todos)
+python experiments/demo_churn.py                 # Pipeline principal no console
+python experiments/gerar_resultados_v3.py        # Compara os 4 modelos e gera gráficos ROC/métricas
+python experiments/gerar_resultados_v2.py        # Análise de variáveis, árvore e regularização L2
+python experiments/gerar_bias_variance_nn.py     # Análise de tamanho da camada oculta da Rede Neural
+python experiments/experimento_balanceamento.py  # Testa Oversampling e SMOTE
+python experiments/experimento_kernel_svm.py 1000  # Testa SVM RBF em 1.000 clientes (use 99999 para todos)
 ```
 
 ---
