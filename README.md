@@ -3,7 +3,6 @@
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?style=for-the-badge&logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-Matemática-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Dados-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Zero Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Zero%20Uso-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/Licença-MIT-green?style=for-the-badge)
 
 > **4 algoritmos clássicos de Machine Learning construídos linha por linha apenas com NumPy**, aplicados ao problema real de **previsão de cancelamento de clientes (Churn)** em uma operadora de telecomunicações.
