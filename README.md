@@ -112,6 +112,10 @@ Todos os resultados abaixo foram gerados diretamente pelos scripts do repositór
 |---|---|
 | ![Curvas ROC](results/fig_roc_v2.png) | ![Comparação de Métricas](results/fig_metricas_v2.png) |
 
+**Como ler esses gráficos:**
+- **Curvas ROC (esquerda):** quanto mais a curva se aproxima do **canto superior esquerdo**, melhor o modelo consegue separar quem vai cancelar de quem vai ficar (a linha cinza pontilhada representa um chute aleatório). As quatro curvas ficam bem próximas, com leve vantagem para a Regressão Logística.
+- **Comparação de Métricas (direita):** mostra lado a lado Acurácia, Precisão, Recall e F1-Score. Note como o **Recall** é a barra mais baixa (~53% a 57%) — isso acontece porque a maioria dos clientes da base não cancela, deixando o modelo conservador (veja como resolvemos isso na seção de Balanceamento abaixo).
+
 ---
 
 ### 2. O que mais influencia o cancelamento? (`resultados_v2.json`)
@@ -161,6 +165,11 @@ Na Rede Neural (`resultados_nn_depth.json`), variar a camada oculta de 1 até 12
 | Viés-Variância: Árvore | Regularização L2: LogReg | Viés-Variância: Rede Neural |
 |---|---|---|
 | ![Viés-Variância Árvore](results/fig_bias_variance_tree.png) | ![Regularização L2](results/fig_regularizacao_logreg.png) | ![Viés-Variância Rede Neural](results/fig_bias_variance_nn.png) |
+
+**Como ler esses gráficos:**
+- **Viés-Variância na Árvore (esquerda):** a linha azul (treino) sobe sem parar até 91%, mas a linha laranja (teste) atinge o pico na **profundidade 6** e depois despenca — sinal clássico de que a árvore começou a "decorar" os dados de treino (*overfitting*).
+- **Regularização L2 na Regressão Logística (centro):** mesmo aumentando bastante a penalidade $\lambda$ nos pesos, as linhas de treino e teste praticamente não mudam, mostrando que o modelo já é naturalmente estável neste problema.
+- **Viés-Variância na Rede Neural (direita):** ao aumentar de 1 para 128 neurônios na camada oculta, o treino sobe um pouco, mas o teste se mantém estável (~80%), sem sofrer com *overfitting* severo.
 
 ---
 
