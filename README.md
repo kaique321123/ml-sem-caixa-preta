@@ -108,6 +108,10 @@ Todos os resultados abaixo foram gerados diretamente pelos scripts do repositór
 
 > 💡 **Insight:** Os quatro modelos alcançaram desempenho muito próximo (~80% de acurácia e AUC entre 0,825 e 0,842). A **Regressão Logística** teve a melhor ordenação geral (AUC 0,842) e precisão, enquanto a **Árvore de Decisão** capturou mais cancelamentos (Recall 56,7% e F1 60,0%).
 
+| Curvas ROC (4 Modelos) | Comparação de Métricas |
+|---|---|
+| ![Curvas ROC](results/fig_roc_v2.png) | ![Comparação de Métricas](results/fig_metricas_v2.png) |
+
 ---
 
 ### 2. O que mais influencia o cancelamento? (`resultados_v2.json`)
@@ -153,6 +157,10 @@ Quando aumentamos demais a profundidade da Árvore de Decisão:
 - **Profundidade 20 (decorou o treino / *Overfitting*):** 91,1% no treino, mas despenca para **74,2% no teste**.
 
 Na Rede Neural (`resultados_nn_depth.json`), variar a camada oculta de 1 até 128 neurônios manteve o teste estável entre **79,6% e 80,4%**, mostrando boa estabilidade com regularização L2.
+
+| Viés-Variância: Árvore | Regularização L2: LogReg | Viés-Variância: Rede Neural |
+|---|---|---|
+| ![Viés-Variância Árvore](results/fig_bias_variance_tree.png) | ![Regularização L2](results/fig_regularizacao_logreg.png) | ![Viés-Variância Rede Neural](results/fig_bias_variance_nn.png) |
 
 ---
 
