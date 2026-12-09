@@ -1,4 +1,4 @@
-# 🧸 Guia Para Iniciantes: o que foi feito neste projeto, passo a passo
+# Guia Para Iniciantes: o que foi feito neste projeto, passo a passo
 
 > Este guia assume que você **não sabe nada** de programação ou Inteligência Artificial. Cada termo difícil é explicado na hora em que aparece. Se algo parecer óbvio demais, ótimo: era a intenção.
 
