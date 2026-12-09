@@ -79,7 +79,7 @@ def main():
         "depth_sweep": {"depths": depths, "train_acc": train_accs, "test_acc": test_accs},
         "l2_sweep": {"l2": l2_values, "train_acc": train_accs_lr, "test_acc": test_accs_lr, "w_norm": w_norms},
     }
-    with open(RESULTS_DIR / "resultados_v2.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "resultados_analise.json", "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
 
     print("Resultados e figuras salvos em results/.")
